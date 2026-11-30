@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 13:59:28 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/11/29 18:29:06 by mde-alme         ###   ########.fr       */
+/*   Created: 2026/11/29 18:59:27 by mde-alme          #+#    #+#             */
+/*   Updated: 2026/11/30 15:46:21 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ int	ft_strlen(const char *str)
 	}
 	return (c);
 }
+
 char	*ft_strdup(const char *s)
 {
 	int		s_l;
@@ -42,6 +43,7 @@ char	*ft_strdup(const char *s)
 	dup[c] = 0;
 	return (dup);
 }
+
 char	*ft_strjoin(char const *s1, char const *s2)
 {
 	char	*s3;
@@ -70,6 +72,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	s3[i + j] = 0;
 	return (s3);
 }
+
 char	*ft_substr(char const *s, unsigned int start, size_t len)
 {
 	char	*sub;
@@ -95,6 +98,7 @@ char	*ft_substr(char const *s, unsigned int start, size_t len)
 	sub[c] = 0;
 	return (sub);
 }
+
 char	*ft_strchr(const char *s, int c)
 {
 	while (*s)
@@ -106,19 +110,4 @@ char	*ft_strchr(const char *s, int c)
 	if (*s == (char)c)
 		return ((char *)s);
 	return (0);
-}
-char	*ft_strtrim(char const *s1, char const *set)
-{
-	char	*trim;
-	size_t	bg;
-	size_t	en;
-
-	bg = 0;
-	while (ft_strchr(set, s1[bg]))
-		bg++;
-	en = ft_strlen(s1) - 1;
-	while (ft_strchr(set, s1[en]))
-		en--;
-	trim = ft_substr(s1, bg, en - bg + 1);
-	return (trim);
 }

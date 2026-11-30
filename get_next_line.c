@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/29 13:59:01 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/11/29 18:50:29 by mde-alme         ###   ########.fr       */
+/*   Created: 2026/11/29 18:58:04 by mde-alme          #+#    #+#             */
+/*   Updated: 2026/11/30 15:46:20 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,12 +46,15 @@ char	*ft_read_to_stash(int fd, char *stash)
 		buf[bytes_read] = '\0';
 		if (!stash)
 			stash = ft_strdup("");
+		if (!stash)
+			return (free(buf), NULL);
 		aux = stash;
 		stash = ft_strjoin(aux, buf);
 		free(aux);
+		if (!stash)
+			return (free(buf), NULL);
 	}
-	free(buf);
-	return (stash);
+	return (free(buf), stash);
 }
 
 char	*get_next_line(int fd)
@@ -73,5 +76,7 @@ char	*get_next_line(int fd)
 	aux = stash;
 	stash = ft_substr(aux, nl_idx + 1, ft_strlen(aux) - (nl_idx + 1));
 	free(aux);
+	if (!stash)
+		return (free(next_line), NULL);
 	return (next_line);
 }
