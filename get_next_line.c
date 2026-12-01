@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:58:04 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/11/30 15:46:20 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:13:18 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,22 @@ int	ft_find_newline(char *stash)
 	}
 	return (-1);
 }
+char	*ft_append_buf(char *stash, char *buf)
+{
+	char	*aux;
 
+	if (!stash)
+		stash = ft_strdup("");
+	if (!stash)
+		return (NULL);
+	aux = stash;
+	stash = ft_strjoin(aux, buf);
+	free(aux);
+	return (stash);
+}
 char	*ft_read_to_stash(int fd, char *stash)
 {
 	char	*buf;
-	char	*aux;
 	ssize_t	bytes_read;
 
 	buf = malloc((BUFFER_SIZE + 1) * sizeof(char));
@@ -43,14 +54,10 @@ char	*ft_read_to_stash(int fd, char *stash)
 		bytes_read = read(fd, buf, BUFFER_SIZE);
 		if (bytes_read == -1)
 			return (free(buf), free(stash), NULL);
+		if (bytes_read == 0)
+			break ;
 		buf[bytes_read] = '\0';
-		if (!stash)
-			stash = ft_strdup("");
-		if (!stash)
-			return (free(buf), NULL);
-		aux = stash;
-		stash = ft_strjoin(aux, buf);
-		free(aux);
+		stash = ft_append_buf(stash, buf);
 		if (!stash)
 			return (free(buf), NULL);
 	}

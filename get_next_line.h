@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.h                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mde-alme <mde-alme@student.42.fr>          +#+  +:+       +#+        */
+/*   By: mde-alme <mde-alme@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/29 18:58:47 by mde-alme          #+#    #+#             */
-/*   Updated: 2026/11/29 19:02:09 by mde-alme         ###   ########.fr       */
+/*   Updated: 2026/12/01 11:12:03 by mde-alme         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@
 
 char	*get_next_line(int fd);
 char	*ft_read_to_stash(int fd, char *stash);
+char	*ft_append_buf(char *stash, char *buf);
 int		ft_find_newline(char *stash);
 char	*ft_substr(char const *s, unsigned int start, size_t len);
 char	*ft_strjoin(char const *s1, char const *s2);
